@@ -10,13 +10,18 @@ int main(int argc, char **argv) {
             std::cout
                 << "Tidemind — a city that learns to live\n\n"
                    "Usage: tidemind [--seed NUMBER] [--save PATH] [--smoke-test]\n"
-                   "                [--frames NUMBER] [--screenshot PATH.bmp]\n\n"
+                   "                [--frames NUMBER] [--screenshot PATH.bmp] [--no-support-notice]\n\n"
                    "Mouse: choose a tool, click to build; drag streets; right-click inspect.\n"
                    "WASD/arrows: pan. Wheel: zoom. Space: pause. 1-9: building tools.\n"
                    "B: demolish. I: inspect. Tab: neural overlay. H: help. C: civilisations. Esc: "
                    "menu.\n"
-                   "F5: save. F9: load. +/-: speed. Home: centre camera.\n";
+                   "F5: save. F9: load. +/-: speed. Home: centre camera.\n"
+                   "--no-support-notice: never show the occasional support hint.\n";
             return 0;
+        }
+        if (a == "--no-support-notice") {
+            o.noSupportNotice = true;
+            continue;
         }
         if (a == "--smoke-test") {
             o.smoke = true;
