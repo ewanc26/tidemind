@@ -1,5 +1,7 @@
 #include "ui.hpp"
 #include "simulation.hpp"
+#include "support.hpp"
+#include <chrono>
 #include <SDL.h>
 #include <SDL_ttf.h>
 #include <algorithm>
@@ -1132,6 +1134,12 @@ void Game::smokeStep(int frame) {
                              sim.civilisations[0].envoyReady > sim.day;
 }
 int Game::run() {
+    if (!options.smoke && options.frames == 0 && options.screenshot.empty()) {
+        if (support::checkAndRecord(support::defaultPath(), std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count(), options.noSupportNotice)) {
+            toast = "Enjoying Tidemind? It is free and open source. Support links are in the README. Hide with --no-support-notice.";
+            toastTime = 8;
+        }
+    }
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_TIMER) != 0) {
         std::cerr << SDL_GetError() << '\n';
         return 1;

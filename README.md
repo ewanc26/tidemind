@@ -219,6 +219,14 @@ choices. There is no warfare or territorial conquest in this update.
    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=ewanc26/tidemind&type=date&legend=bottom-right" />
  </picture>
 </a>
+## Support
+
+If you enjoy Tidemind, you can help keep it going:
+
+- Ko-fi: https://ko-fi.com/ewancroft
+- GitHub Sponsors: https://github.com/sponsors/ewanc26
+- Liberapay: https://liberapay.com/ewanc26/
+
 ## Licence
 
 See [LICENSE](LICENSE) for the licence terms.

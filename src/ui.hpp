@@ -8,6 +8,7 @@ struct Options {
     bool smoke = false;
     int frames = 0;
     std::filesystem::path screenshot, savePath;
+    bool noSupportNotice = false;
 };
 int runGame(const Options &options);
 } // namespace tide
